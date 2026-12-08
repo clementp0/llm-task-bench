@@ -5,7 +5,7 @@ const { execSync, spawnSync } = require('node:child_process');
 const bench = require('./lib/bench');
 const { checkForUpdates } = require('./lib/updater');
 
-// Apps launched from Finder don't inherit the shell PATH, so claude/opencode/git wouldn't be found.
+// Apps launched from Finder don't inherit the shell PATH, so claude/opencode/codex/agy/git wouldn't be found.
 try {
   const out = execSync(`${process.env.SHELL || '/bin/zsh'} -ilc 'printf "__PATH__%s" "$PATH"'`, { encoding: 'utf8', timeout: 8000 });
   process.env.PATH = out.split('__PATH__').pop().trim();
@@ -80,7 +80,7 @@ ipcMain.handle('i18n:set', (_, lang) => {
 ipcMain.handle('models:list', () => bench.listModels(process.env));
 
 ipcMain.handle('env:detect', () =>
-  ['claude', 'opencode', 'codex'].map(cmd => {
+  ['claude', 'opencode', 'codex', 'agy'].map(cmd => {
     const r = spawnSync(cmd, ['--version'], { encoding: 'utf8', timeout: 10000 });
     return { cmd, version: r.status === 0 ? r.stdout.trim().split('\n')[0] : null };
   }));

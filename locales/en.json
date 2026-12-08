@@ -58,7 +58,6 @@
   "settings.refresh": "Refresh",
   "settings.tools": "Tools",
   "settings.notInstalled": "Not installed",
-  "settings.codexSoon": "Detected, not usable in runs yet.",
   "settings.detected": "Detected",
   "settings.absent": "Missing",
   "settings.detecting": "Detecting…",

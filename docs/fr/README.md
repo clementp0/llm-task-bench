@@ -6,7 +6,7 @@ Petite app Mac pour comparer les modèles d'IA que vous utilisez déjà, sur vos
 
 Un prompt, plusieurs modèles : l'app indique pour chacun s'il a réussi, le temps, les tokens consommés et le coût.
 
-Fonctionne avec Claude Code et OpenCode, donc avec tous les modèles déjà accessibles depuis ces outils (OpenRouter compris). Pas de clé d'API à saisir.
+Fonctionne avec Claude Code, OpenCode, Codex et Antigravity CLI, donc avec tous les modèles déjà accessibles depuis ces outils (OpenRouter compris). Pas de clé d'API à saisir.
 
 **[Télécharger la dernière version](https://github.com/clementp0/llm-task-bench/releases/latest)** · [Installation manuelle](install.md)
 

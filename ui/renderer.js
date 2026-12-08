@@ -13,7 +13,7 @@ const fmt = {
   date: s => new Date(s).toLocaleString(i18n.lang, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }),
 };
 
-const HARNESS = { claude: 'Claude Code', opencode: 'OpenCode' };
+const HARNESS = { claude: 'Claude Code', opencode: 'OpenCode', codex: 'Codex', antigravity: 'Antigravity', agy: 'Antigravity CLI' };
 const FORM_KEY = 'llm-task-bench:form';
 const short = m => m.slice(m.indexOf('/') + 1);
 const isImage = f => /\.(png|jpe?g|gif|webp|svg)$/i.test(f);
@@ -132,8 +132,7 @@ function availSummary() {
 
 function renderSettings() {
   const tools = state.env || [];
-  const LABEL = { claude: 'Claude Code', opencode: 'OpenCode', codex: 'Codex' };
-  const INSTALL = { claude: 'curl -fsSL https://claude.ai/install.sh | bash', opencode: 'curl -fsSL https://opencode.ai/install | bash', codex: 'npm i -g @openai/codex' };
+  const INSTALL = { claude: 'curl -fsSL https://claude.ai/install.sh | bash', opencode: 'curl -fsSL https://opencode.ai/install | bash', codex: 'npm i -g @openai/codex', agy: 'https://antigravity.google' };
   const providers = state.groups.filter(g => g.harness === 'opencode');
   const langs = [['auto', t('settings.auto', { lang: i18n.names[i18n.auto] })], ...Object.entries(i18n.names)];
   $('#view-settings').innerHTML = `
@@ -159,9 +158,8 @@ function renderSettings() {
     <h2>${t('settings.tools')}</h2>
     <div class="group">${tools.map(x => `
       <div class="field">
-        <span>${LABEL[x.cmd]}</span>
-        <span class="grow">${x.version ? esc(x.version) : `<span class="muted">${t('settings.notInstalled')}</span><small><code>${esc(INSTALL[x.cmd])}</code></small>`}
-          ${x.cmd === 'codex' && x.version ? `<small class="muted">${t('settings.codexSoon')}</small>` : ''}</span>
+        <span>${HARNESS[x.cmd]}</span>
+        <span class="grow">${x.version ? esc(x.version) : `<span class="muted">${t('settings.notInstalled')}</span><small><code>${esc(INSTALL[x.cmd])}</code></small>`}</span>
         <span class="state ${x.version ? 'ok' : ''}">${x.version ? t('settings.detected') : t('settings.absent')}</span>
       </div>`).join('') || `<p class="empty">${t('settings.detecting')}</p>`}
     </div>
